@@ -8,7 +8,7 @@ const Register = () => {
     const [password, setPassword] = useState('');
 
 
-    const formdata = {name, email, password};
+    const formdata = { name, email, password };
 
 
     // const [formdata, setFormdata] = useState({
@@ -24,8 +24,12 @@ const Register = () => {
             console.log('User registered successfully:', response);
             alert('User registered successfully!');
         } catch (error) {
-            alert('Error registering user. Please try again.');
-            console.error('Error registering user:', error);
+            console.log(error.response?.data);
+
+            alert(
+                error.response?.data?.message ||
+                "Error registering user"
+            );
         }
     };
 
